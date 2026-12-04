@@ -17,26 +17,26 @@
                         <th scope="col" class="px-5 py-3 font-semibold">Type</th>
                         <th scope="col" class="px-5 py-3 font-semibold">Terms</th>
                         <th scope="col" class="px-5 py-3 text-right font-semibold">Principal</th>
+                        <th scope="col" class="px-5 py-3"><span class="sr-only">View loan</span></th>
                     </tr>
                 </thead>
                 <tbody class="divide-y divide-stone-200 dark:divide-stone-800">
                     @forelse ($loans as $loan)
                         <tr class="hover:bg-stone-50 dark:hover:bg-stone-800/50">
+                            <td class="px-5 py-4">{{ $loan->id }}</td>
                             <td class="px-5 py-4">
-                                <a href="{{ route('loans.show', $loan) }}" class="font-semibold text-teal-800 hover:underline dark:text-teal-200">{{ $loan->id }}</a>
-                            </td>
-                            <td class="px-5 py-4">
-                                <a href="{{ route('debtors.show', $loan->debtor) }}" class="hover:underline">
-                                    {{ $loan->debtor->fname }} {{ $loan->debtor->lname }}
-                                </a>
+                                {{ $loan->debtor->fname }} {{ $loan->debtor->lname }}
                             </td>
                             <td class="px-5 py-4">{{ ucfirst($loan->type) }}</td>
                             <td class="px-5 py-4">{{ $loan->terms }}</td>
                             <td class="px-5 py-4 text-right tabular-nums">₱{{ number_format($loan->principal, 2) }}</td>
+                            <td class="px-5 py-4 text-right">
+                                <a href="{{ route('loans.show', $loan) }}" class="inline-flex no-underline rounded-lg bg-teal-800 px-3 py-2 text-sm font-semibold text-white hover:bg-teal-700 hover:no-underline dark:bg-teal-700 dark:hover:bg-teal-600">View</a>
+                            </td>
                         </tr>
                     @empty
                         <tr>
-                            <td colspan="5" class="px-5 py-10 text-center text-stone-600 dark:text-stone-400">No loans to display.</td>
+                            <td colspan="6" class="px-5 py-10 text-center text-stone-600 dark:text-stone-400">No loans to display.</td>
                         </tr>
                     @endforelse
                 </tbody>

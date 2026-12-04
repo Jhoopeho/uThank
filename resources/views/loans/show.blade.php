@@ -5,7 +5,7 @@
             <div>
                 <h1 class="text-3xl font-semibold tracking-tight sm:text-4xl">Loan #{{ $loan->id }}</h1>
                 <p class="mt-2 text-sm text-stone-600 dark:text-stone-400">
-                    For <a href="{{ route('debtors.show', $loan->debtor) }}" class="font-semibold text-teal-800 hover:underline dark:text-teal-200">{{ $loan->debtor->fname }} {{ $loan->debtor->lname }}</a>
+                    For {{ $loan->debtor->fname }} {{ $loan->debtor->lname }}
                 </p>
             </div>
         </div>

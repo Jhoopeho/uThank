@@ -23,7 +23,10 @@ class LoanControllerTest extends TestCase
             ->assertSeeText('Monthly')
             ->assertSeeText('12')
             ->assertSeeText('₱10,000.00')
-            ->assertSee(route('loans.show', $loanId));
+            ->assertSeeText('View')
+            ->assertDontSeeText('Action')
+            ->assertSee(route('loans.show', $loanId))
+            ->assertDontSee(route('debtors.show', $debtorId));
     }
 
     public function test_guests_see_an_empty_state_when_there_are_no_loans(): void
@@ -78,6 +81,7 @@ class LoanControllerTest extends TestCase
             ->assertViewIs('loans.show')
             ->assertSeeText('Loan #'.$loanId)
             ->assertSeeText('Ana Reyes')
+            ->assertDontSee(route('debtors.show', $debtorId))
             ->assertSeeText('Nov 18, 2026')
             ->assertSeeText('₱2,500.00')
             ->assertDontSeeText('Other Payor')

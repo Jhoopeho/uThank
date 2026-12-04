@@ -19,7 +19,11 @@ class DebtorControllerTest extends TestCase
 
         $response->assertOk()
             ->assertSeeText('Reyes, Ana')
+            ->assertSeeText('View')
+            ->assertDontSeeText('Action')
             ->assertSee(route('debtors.show', $debtorId));
+
+        $this->assertSame(1, substr_count($response->getContent(), route('debtors.show', $debtorId)));
     }
 
     public function test_guests_see_an_empty_state_when_there_are_no_debtors(): void
